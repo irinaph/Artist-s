@@ -1,0 +1,290 @@
+<title>Sketchbook Font Specimen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Shantell+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: a specimen board. Controls on top drive four phones (Today + capture, Ideas; light and dark side by side), then the three pen fonts compared on the same accessibility checks. */
+:root{
+  /* page chrome */
+  --bg:#F1F1EE; --surface:#FFFFFF; --fg:#1E1E2A; --muted:#55556A; --line:#D3D3DA; --focus:#2A27A6;
+  --ui:'IBM Plex Sans',system-ui,sans-serif;
+  /* the app (one year direction): grey paper, one blue ink, typewriter body, pen headings */
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --pen:'Caveat','Segoe Print',cursive; --pen-weight:700; --pen-k:1.3;
+  --scale:1;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F0F14; --surface:#1A1A22; --fg:#E9E9F0; --muted:#A6A6B8; --line:#30303C; --focus:#B8B9F5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F0F14; --surface:#1A1A22; --fg:#E9E9F0; --muted:#A6A6B8; --line:#30303C; --focus:#B8B9F5; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 64px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2{margin:0;text-wrap:balance;font-weight:600;line-height:1.15}
+h1{font-size:clamp(28px,4.5vw,40px)}
+h2{font-size:22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:70ch;color:var(--muted);margin:10px 0 0}
+header{display:flex;flex-direction:column;gap:6px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+legend{font-size:13px;font-weight:600;color:var(--muted);padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){border:2px solid var(--fg);padding:7px 13px;font-weight:600}
+.seg label:has(input:checked)::before{content:"✓";font-weight:600}
+.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.f-caveat{font-family:'Caveat',cursive;font-size:22px;font-weight:700;line-height:1}
+.f-patrick{font-family:'Patrick Hand',cursive;font-size:19px;line-height:1}
+.f-shantell{font-family:'Shantell Sans',cursive;font-size:16px;font-weight:600;line-height:1}
+
+/* phones */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.board.big{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figcaption{font-size:13px;color:var(--muted)}
+
+.app{
+  --a-paper:#E4E4E0; --a-ink:#2A27A6; --a-soft:#55547F; --a-rule:#9C9BC4; --a-tint:#D3D3E6; --a-card:#ECECE8;
+  background:var(--a-paper);color:var(--a-ink);font-family:var(--mono);
+  font-size:calc(14px * var(--scale));line-height:1.5;border-radius:28px;border:1px solid var(--line);
+  padding:1.6em 1.2em 1.4em;display:flex;flex-direction:column;gap:1em;min-width:0;overflow-wrap:anywhere}
+.app.dark{--a-paper:#17171D; --a-ink:#B8B9F5; --a-soft:#9C9CC0; --a-rule:#4A4A7E; --a-tint:#26264A; --a-card:#1F1F28}
+.app .pen{font-family:var(--pen);font-weight:var(--pen-weight);line-height:1.05;margin:0;letter-spacing:0;text-wrap:balance}
+.app .h1{font-size:calc(2.05em * var(--pen-k))}
+.app .h2{font-size:calc(1.35em * var(--pen-k))}
+.app .h3{font-size:calc(1.15em * var(--pen-k));margin-top:.4em}
+.app p{margin:0}
+.meta{font-size:.86em;color:var(--a-soft)}
+.titlerow{display:flex;align-items:center;gap:.4em}
+.doodle{width:1.9em;height:1.9em;flex:none;color:var(--a-ink)}
+.done{display:flex;align-items:center;justify-content:space-between;gap:.6em;flex-wrap:wrap;border:1.5px solid var(--a-ink);border-radius:14px;padding:.55em .55em .55em .9em}
+.done b{font-weight:600}
+.btn{font:inherit;color:var(--a-ink);background:transparent;border:1.5px solid var(--a-ink);border-radius:12px;min-height:44px;padding:.4em .9em;cursor:pointer}
+.btn.fill{background:var(--a-ink);color:var(--a-paper);font-weight:600}
+.btn:focus-visible,.mood:focus-visible,.field:focus-visible,.chip button:focus-visible{outline:2px solid var(--a-ink);outline-offset:2px}
+
+.sheet{background:var(--a-card);border:1px solid var(--a-rule);border-radius:22px 22px 18px 18px;padding:1em;display:flex;flex-direction:column;gap:.8em}
+.grab{width:3em;height:4px;border-radius:2px;background:var(--a-rule);align-self:center}
+.moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em}
+.scale-2 .moods{grid-template-columns:minmax(0,1fr)} /* P-d: the grid falls back to a list at 200% */
+.mood{font:inherit;color:var(--a-ink);background:transparent;border:1.5px solid var(--a-rule);border-radius:12px;min-height:44px;padding:.45em .3em;display:flex;flex-direction:column;align-items:center;gap:.15em;cursor:pointer;position:relative}
+.scale-2 .mood{flex-direction:row;justify-content:flex-start;padding:.4em .8em;gap:.6em}
+.mood svg{width:1.8em;height:1.8em}
+.mood{overflow-wrap:normal;word-break:keep-all}
+.mood[aria-pressed="true"]{border:2.5px solid var(--a-ink);background:var(--a-tint);font-weight:600}
+.mood[aria-pressed="true"]::after{content:"✓";position:absolute;top:.15em;right:.4em;font-size:.85em}
+.lbl{font-size:.86em;color:var(--a-soft);display:block;margin-bottom:.3em}
+.chips{display:flex;flex-wrap:wrap;gap:.4em;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:.2em;border:1.5px solid var(--a-ink);border-radius:999px;padding:0 0 0 .7em}
+.chip button{font:inherit;color:var(--a-ink);background:none;border:0;min-width:44px;min-height:44px;cursor:pointer}
+.field{font:inherit;color:var(--a-ink);background:var(--a-paper);border:1.5px solid var(--a-rule);border-radius:10px;padding:.55em .7em;width:100%;min-height:44px;resize:none}
+.field::placeholder{color:var(--a-soft);opacity:1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+
+/* notebook rows: the ruled lines are the list dividers, so they grow with the text; one margin line on the left */
+.rows{list-style:none;margin:0;padding:0;position:relative;border-top:1px solid var(--a-rule)}
+.rows::before{content:"";position:absolute;top:0;bottom:0;left:.55em;border-left:1.5px solid var(--a-rule)}
+.rows li{border-bottom:1px solid var(--a-rule);padding:.55em 0 .5em 1.4em;display:flex;flex-direction:column;gap:.1em;min-height:44px;justify-content:center}
+.rows .src{display:inline-flex;align-items:center;gap:.35em}
+.rows .src svg{width:1.2em;height:1.2em}
+.rows li.count{flex-direction:row;justify-content:space-between;align-items:center;gap:.6em}
+
+/* comparison */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h3{margin:0;font-size:17px}
+.strip{background:#E4E4E0;color:#2A27A6;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.strip span{line-height:1.1}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.checks li{display:grid;grid-template-columns:5.2em 1fr;gap:8px}
+.v{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.03em;white-space:nowrap}
+.v.good::before{content:"● "}.v.fair::before{content:"◐ "}.v.weak::before{content:"○ "}
+.feel{font-size:14px;color:var(--muted);margin:0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;max-width:90ch}
+.box ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+footer{font-size:13px;color:var(--muted);max-width:90ch}
+@media (prefers-reduced-motion:no-preference){.seg label,.mood{transition:border-color .12s,background-color .12s}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Artist's Sketchbook · Phase 4 · visual direction: one year · 29 Nov 2026</span>
+  <h1>Sketchbook Font Specimen</h1>
+  <p class="lede">Three pen fonts for headings, one typewriter font for everything you read quickly or type yourself. Switch the heading font and the text size; all four phones change together. The pen font only ever shows English UI headings, so it doesn't need Cyrillic. Your notes, in Bulgarian or English, always use the typewriter font.</p>
+</header>
+
+<form class="controls" id="controls" aria-label="Specimen controls">
+  <fieldset>
+    <legend>Heading font</legend>
+    <div class="seg">
+      <label><input type="radio" name="pen" id="pen-caveat" value="caveat" checked><span class="f-caveat">Caveat</span></label>
+      <label><input type="radio" name="pen" id="pen-patrick" value="patrick"><span class="f-patrick">Patrick Hand</span></label>
+      <label><input type="radio" name="pen" id="pen-shantell" value="shantell"><span class="f-shantell">Shantell Sans</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Text size</legend>
+    <div class="seg">
+      <label><input type="radio" name="scale" id="scale-1" value="1" checked>100%</label>
+      <label><input type="radio" name="scale" id="scale-2" value="2">200%</label>
+    </div>
+  </fieldset>
+</form>
+
+<section aria-labelledby="ph-h" style="display:flex;flex-direction:column;gap:14px">
+  <h2 id="ph-h">The two key screens, light and dark</h2>
+  <div class="board" id="board">
+    <figure><div class="slot" data-tpl="today"></div><figcaption>Today with the capture sheet open, light</figcaption></figure>
+    <figure><div class="slot" data-tpl="ideas"></div><figcaption>Ideas, light</figcaption></figure>
+    <figure><div class="slot" data-tpl="today" data-dark></div><figcaption>Today with the capture sheet open, dark</figcaption></figure>
+    <figure><div class="slot" data-tpl="ideas" data-dark></div><figcaption>Ideas, dark</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="cmp-h" style="display:flex;flex-direction:column;gap:14px">
+  <h2 id="cmp-h">The accessibility checks, font by font</h2>
+  <p class="lede" style="margin:0">Each strip shows the letters that are easiest to confuse (I l 1, O 0, rn and m) and a real line from the app, at heading size. The verdicts are my reading of the fonts; check them in the strips. Status is shown by a shape and a word, never colour alone.</p>
+  <div class="compare">
+    <article class="card">
+      <h3>Caveat</h3>
+      <div class="strip" style="font-family:'Caveat',cursive;font-weight:700;font-size:34px">
+        <span>Il1 O0 rn m</span><span>Came up more than once</span><span style="font-size:24px">Week 11, day 1</span></div>
+      <ul class="checks">
+        <li><span class="v fair">fair</span><span>Distinct letters: I has bars, but l and 1 are close, and rn can blur into m.</span></li>
+        <li><span class="v weak">weak</span><span>Small x-height: needs about 30 px to read like 22 px of the others.</span></li>
+        <li><span class="v fair">fair</span><span>Stroke: thin at regular weight; use Bold only.</span></li>
+        <li><span class="v good">good</span><span>Cyrillic included, if a heading ever needs it.</span></li>
+      </ul>
+      <p class="feel"><b>Feel:</b> the closest to real pen handwriting and to one year's signature.</p>
+    </article>
+    <article class="card">
+      <h3>Patrick Hand</h3>
+      <div class="strip" style="font-family:'Patrick Hand',cursive;font-size:30px">
+        <span>Il1 O0 rn m</span><span>Came up more than once</span><span style="font-size:22px">Week 11, day 1</span></div>
+      <ul class="checks">
+        <li><span class="v fair">fair</span><span>Distinct letters: printed and separated, but I and l are both plain strokes.</span></li>
+        <li><span class="v good">good</span><span>Normal x-height: reads at the same size as body headings.</span></li>
+        <li><span class="v good">good</span><span>Stroke: even pen weight, no hairlines.</span></li>
+        <li><span class="v weak">none</span><span>No Cyrillic. Fine here, since headings are English UI only.</span></li>
+      </ul>
+      <p class="feel"><b>Feel:</b> neat handwritten print, like labels in a notebook margin.</p>
+    </article>
+    <article class="card">
+      <h3>Shantell Sans</h3>
+      <div class="strip" style="font-family:'Shantell Sans',cursive;font-weight:600;font-size:27px">
+        <span>Il1 O0 rn m</span><span>Came up more than once</span><span style="font-size:20px">Week 11, day 1</span></div>
+      <ul class="checks">
+        <li><span class="v good">good</span><span>Distinct letters: I has bars, l has a tail, 0 is narrower than O.</span></li>
+        <li><span class="v good">good</span><span>Large x-height: the most readable at small sizes.</span></li>
+        <li><span class="v good">good</span><span>Stroke: marker weight, adjustable.</span></li>
+        <li><span class="v good">good</span><span>Cyrillic included.</span></li>
+      </ul>
+      <p class="feel"><b>Feel:</b> a felt-tip marker; the most readable, the least like a pen.</p>
+    </article>
+  </div>
+</section>
+
+<div class="box">
+  <h2 style="font-size:18px">Rules this board already follows (for DESIGN.md)</h2>
+  <ul>
+    <li><b>Pen font for headings only, never below the size shown.</b> Buttons, counts, mood words, dates and "Week N, day N" stay in the typewriter font.</li>
+    <li><b>Your own words never use the pen font.</b> Ideas, themes and notes are typewriter, which has Cyrillic.</li>
+    <li><b>Notebook rows are the list dividers,</b> so text stays on its line at 200%. The margin line is ink, not red.</li>
+    <li><b>One ink colour:</b> 8.5:1 on light paper, 9.6:1 on dark. Secondary text is 5.6:1 and 6.7:1. Ruled lines are decoration and stay faint.</li>
+    <li><b>Selected mood = thicker border + tint + ✓</b>, never colour alone. "Heavy" is a doodle with no word and has an accessible name.</li>
+    <li><b>Save and Skip are an equal pair;</b> at 200% the mood grid becomes a list (P-d).</li>
+  </ul>
+</div>
+
+<footer>Direction: <i>one year</i> (iOS) on Mobbin, decision V-a. Fonts from Google Fonts. All copy on the phones is our own example content, not from the book.</footer>
+</div>
+
+<template id="tpl-today">
+  <div class="app">
+    <p class="meta">Sun 29 Nov · Week 1, day 3</p>
+    <div class="titlerow"><h3 class="pen h1">Today</h3>
+      <svg class="doodle" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 30c0-6 .5-11 0-15"/><path d="M16 22c-3-3-6-3-8-2 2 3 5 3 8 2zM16 14c-2.5 0-4-2-3.5-4.5S16 6 16 6s3-1 3.5 2-1 6-3.5 6z"/><path d="M12.5 9.5c-2-.5-3.5 1-3 3s3 2 4.5 1.5M19.5 9.5c2-.5 3.5 1 3 3s-3 2-4.5 1.5"/></svg></div>
+    <div class="done" role="status"><span><b>Pages done ✓</b></span><button type="button" class="btn">Undo</button></div>
+    <section class="sheet" aria-label="Quick note">
+      <div class="grab" aria-hidden="true"></div>
+      <h4 class="pen h2">How did the pages feel?</h4>
+      <div class="moods" role="group" aria-label="Mood">
+        <button type="button" class="mood" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 13c4-4 8 4 12 0s8-4 12 0M4 20c4-4 8 4 12 0s8-4 12 0"/></svg>calm</button>
+        <button type="button" class="mood" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.8 2.8M22.2 22.2 25 25M25 7l-2.8 2.8M9.8 22.2 7 25"/></svg>clear</button>
+        <button type="button" class="mood" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l4-6 4 9 4-11 4 10 4-7 5 6"/></svg>uneasy</button>
+        <button type="button" class="mood" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5a11 11 0 1 0 7 17A9 9 0 0 1 20 5z"/></svg>tired</button>
+        <button type="button" class="mood" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M17 17c1-1 0-3-2-3s-4 2-3.5 4.5S15 23 18 22.5s6-3.5 5-8S17 8 13 9s-7 5-6 10"/></svg>curious</button>
+        <button type="button" class="mood" aria-pressed="false" aria-label="heavy"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 23c-1.5-5 2-11 8-12.5S27 12 27.5 18 23 26 16 26.5 7 26 6 23z"/><path d="M10 22l5-5M14 23.5l7-7M19 23.5l4.5-4.5"/></svg></button>
+      </div>
+      <div><span class="lbl">Themes, up to 2</span>
+        <div class="chips"><span class="chip">drawing<button type="button" aria-label="Remove drawing">×</button></span><span class="chip" lang="bg">работа<button type="button" aria-label="Remove работа">×</button></span></div></div>
+      <label><span class="lbl">One idea</span><textarea class="field" rows="2" aria-label="One idea">Small paintings of windows at night</textarea></label>
+      <div class="pair"><button type="button" class="btn">Skip</button><button type="button" class="btn fill">Save</button></div>
+    </section>
+  </div>
+</template>
+
+<template id="tpl-ideas">
+  <div class="app">
+    <p class="meta">Week 1, day 3</p>
+    <div class="titlerow"><h3 class="pen h1">Ideas</h3>
+      <svg class="doodle" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c-3-2-5-5-4.5-9S12 5 16.5 5 25 9 24.5 13 21 19.5 20 22"/><path d="M12.5 25.5h7.5M13.5 29h5.5"/></svg></div>
+    <p class="meta">From your own notes. Ideas are linked only when you confirm.</p>
+    <h4 class="pen h3">Came up more than once</h4>
+    <ul class="rows">
+      <li><span>Small paintings of windows at night</span><span class="meta">came up 3 times · last 29 Nov</span></li>
+      <li><span lang="bg">Скици от сутрешния пазар</span><span class="meta">came up 2 times · last 27 Nov</span></li>
+    </ul>
+    <h4 class="pen h3">All ideas</h4>
+    <ul class="rows">
+      <li><span>Learn to bind a small sketchbook</span><span class="meta src"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 26l6-14 5 8 4-5 7 11z"/><circle cx="22" cy="8" r="3"/></svg>artist date · 28 Nov</span></li>
+      <li><span>Record the tune from the bus</span><span class="meta src"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h13l4 4v20H8z"/><path d="M12 13h9M12 18h9M12 23h6"/></svg>morning note · 26 Nov</span></li>
+    </ul>
+    <h4 class="pen h3">Themes</h4>
+    <ul class="rows">
+      <li class="count"><span>drawing</span><span class="meta">5 notes</span></li>
+      <li class="count"><span lang="bg">работа</span><span class="meta">3 notes</span></li>
+      <li class="count"><span>music</span><span class="meta">2 notes</span></li>
+    </ul>
+  </div>
+</template>
+
+<script>
+(function(){
+  var FONTS={
+    caveat:{f:"'Caveat','Segoe Print',cursive",w:700,k:1.3},
+    patrick:{f:"'Patrick Hand','Segoe Print',cursive",w:400,k:1.1},
+    shantell:{f:"'Shantell Sans','Comic Sans MS',cursive",w:600,k:.92}
+  };
+  var board=document.getElementById('board');
+  document.querySelectorAll('.slot').forEach(function(slot){
+    var node=document.getElementById('tpl-'+slot.dataset.tpl).content.cloneNode(true);
+    if(slot.hasAttribute('data-dark')) node.querySelector('.app').classList.add('dark');
+    slot.appendChild(node);
+  });
+  // mood tiles behave like a single-choice group within each phone
+  board.addEventListener('click',function(e){
+    var m=e.target.closest('.mood'); if(!m) return;
+    m.parentNode.querySelectorAll('.mood').forEach(function(b){b.setAttribute('aria-pressed',String(b===m));});
+  });
+  function apply(){
+    var pen=document.querySelector('input[name=pen]:checked').value;
+    var sc=document.querySelector('input[name=scale]:checked').value;
+    var s=document.documentElement.style, F=FONTS[pen];
+    s.setProperty('--pen',F.f); s.setProperty('--pen-weight',F.w); s.setProperty('--pen-k',F.k);
+    s.setProperty('--scale',sc);
+    board.classList.toggle('scale-2',sc==='2'); board.classList.toggle('big',sc==='2');
+    try{localStorage.setItem('specimen',JSON.stringify({pen:pen,sc:sc}));}catch(e){}
+  }
+  try{var saved=JSON.parse(localStorage.getItem('specimen')||'null');
+    if(saved){var a=document.getElementById('pen-'+saved.pen), b=document.getElementById('scale-'+saved.sc); if(a)a.checked=true; if(b)b.checked=true;}}catch(e){}
+  document.getElementById('controls').addEventListener('change',apply);
+  document.getElementById('controls').addEventListener('submit',function(e){e.preventDefault();});
+  apply();
+})();
+</script>
