@@ -11,7 +11,7 @@
 - **Stories:** `research/user-stories.md` **v1.3** (updated for T1–T6 and S-a–S-d).
 - **Git:**
   - `main` contains everything up to `claude/brave-gauss-ueqt2x` (merged 2026-11-28).
-  - This session's work is on `claude/beautiful-newton-gtad9h`, pushed; merge into `main` when I decide.
+  - This session's work (`claude/beautiful-newton-gtad9h`) was merged into `main` on 2026-11-29; `main` is up to date.
   - The `archive`, `research` and `workshop-video` branches are old uploads that `main` already holds in its folders. Don't merge them; they'd only add duplicate files at the root.
 
 ## Done in this session (don't reopen)
@@ -59,7 +59,7 @@ All are logged in `project-plan.md` → Decisions.
 3. Then **Phase 4:** pick ONE visual reference app → `DESIGN.md`.
 
 ## Waiting for my decision
-- Merging `claude/beautiful-newton-gtad9h` into `main`.
+- Nothing open.
 
 ## Environment notes
 - **Claude Design** works through the Artifact "Design" type. No design system exists on the account yet; `DESIGN.md` in Phase 4 could become one.
