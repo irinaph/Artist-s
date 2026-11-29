@@ -1,9 +1,9 @@
 # DESIGN.md: Artist's Sketchbook
-**Phase 4 · v0.1 draft · 2026-11-29 · source: specimen v7 (`design/font-specimen.html`, top row)**
+**Phase 4 · v0.2 draft · 2026-11-29 · source: specimen v8 (`design/font-specimen.html`, top row), built on v7**
 
 The visual system for v1. It translates decisions V-a–V-f, P-a–P-g and the avoid list (`project-scope.md`) into tokens, components and rules. Every rule has a reason; the decision code points to `project-plan.md` → Decisions.
 
-> **Status:** draft. Two items are marked **⚑ Open**, each with a recommendation. Nothing marked ⚑ is a decision until approved.
+> **Status:** draft. One item is marked **⚑ Open**: the icon treatment (v8a or v8b, see 4.5). Nothing marked ⚑ is a decision until approved.
 
 ---
 
@@ -131,6 +131,13 @@ Ported from the specimen; each takes a seed so a stroke looks the same on every 
 
 ### 4.5 Doodle icons
 - Line doodles, 32 × 32 viewBox, 1.8 px stroke, round caps, `currentColor`, about 1.8em.
+- **Hand-drawn, not vector** (V-j, 2026-11-29: the v7 doodles looked too clean). The doodle is designed as a simple path, then redrawn by JS (`sketchIcons` in the specimen):
+  - each line is resampled and bent with a slow wobble, scaled to its length so short marks (ticks, hatching) stay readable
+  - open lines end with a small overshoot; circles and closed shapes run a little past their start
+  - the stroke thickens and thins along its length, like pen pressure
+- **⚑ Open: v8a or v8b.** **v8a** is one wobbly stroke. **v8b** adds a lighter second pass, like a pen that went back over the line.
+  **Recommendation: v8a.** At 1.8em the second pass in v8b mostly reads as a blur, and it doubles the number of strokes on a screen that already has pen outlines on every card. v8b's texture would earn its place on large doodles (empty states, course complete), if we ever have them.
+- Same seed, same drawing: an icon never changes shape between renders.
 - One doodle next to each screen title (`aria-hidden`). Mood doodles sit above their word.
 - **Every icon has a visible word next to it** (pattern research: icon + word, never icon alone). Decorative doodles are `aria-hidden`.
 
@@ -143,11 +150,9 @@ Each component lists its anatomy, states and do/don't rules. States follow `desi
 ### 5.1 Stamp (primary action)
 Filled `--ink` block with a hand-drawn double border (`roughRect` outer filled, inner stroke in `--paper`); label in `stamp` style, `--paper` colour. Example: SAVE, LINK THEM.
 - **States:** default · focus (dashed outline, see 6.2) · pressed (no animation; the action's result is the feedback) · disabled is not used: if an action isn't available, it isn't shown (see 7).
+- **Labels are always one line** (V-h): `white-space: nowrap`. When the pair doesn't fit side by side, it **stacks** into two full-width rows, secondary on top, stamp below, the same order as the code, so focus order matches what you see. The same fallback as the mood grid (P-d). The pair measures its widest label to decide; no fixed breakpoint.
 - **Do** use at most **one stamp per view**. *Why:* the stamp is the answer the screen is asking for (V-e).
 - **Do** keep the stamp's width equal to its partner's in a pair (see 5.3).
-- **⚑ Open: stamp labels wrapping.** At 320 px or 200% text, "LINK THEM" breaks into "LINK / THEM".
-  **Recommendation:** labels never wrap (`white-space: nowrap`). When the pair doesn't fit side by side, it **stacks** into two full-width rows, secondary on top, stamp below, same order as the code, so focus order matches what you see. This is the same fallback as the mood grid (P-d).
-  *Trade-off:* a stacked pair takes one more row of height, which matters most in the capture sheet (P-e: no scrolling with the keyboard closed). The alternative, shorter labels ("LINK"), keeps one row but "LINK" alone is vaguer for a screen reader user.
 
 ### 5.2 Underlined word (secondary action)
 A plain word in mono, ink colour, with the `under` pen stroke. Examples: Skip, Undo, Not the same, They were shorter.
@@ -157,20 +162,18 @@ A plain word in mono, ink colour, with the `under` pen stroke. Examples: Skip, U
 ### 5.3 Pair: stamp + underlined word
 Two equal columns: underlined word left, stamp right. Used for Skip / SAVE and Not the same / LINK THEM.
 - **Do** keep the order secondary → primary in both code and layout.
-- **Do** stack the pair when it doesn't fit (see the ⚑ in 5.1).
+- **Do** stack the pair when it doesn't fit (V-h, see 5.1). Cost: one more row in the capture sheet; check P-e (no scrolling with the keyboard closed) at 320 px.
 - **On a suggested link** (V-f): LINK THEM is the stamp. **Must ship with Unlink in idea detail** (F4), because a wrong link inflates "came up N times".
 
 ### 5.4 Mood card (single choice)
 Paper card with a doodle above its word; six in a 3 × 2 grid (P-d). Group has `role="group"` and a name ("Mood"); each card is a button with `aria-pressed`.
 - **Selected:** pen loop (`roughLoop`) in `--ink` + tick ✓ in the corner + word in 600. Three cues, none of them colour (X1).
-- **Unselected:** see the ⚑ below.
+- **Unselected:** a thin pen outline (`roughRect`, 1.5 px) in `--ink-soft`: 6.8:1 light, 4.9:1 dark (V-g). Without it the white cards on the white sheet were 1.07:1; a grey sheet would only have reached 1.23:1. The sheet stays `--sheet`.
 - **At 200%:** tilts off, the grid becomes a one-column list, doodle left of the word.
-- **Do** show the word on every card, **including "heavy"**. US-07 says its word names the weight, not a feeling. *Specimen v7 shows "heavy" as a doodle only; that's a bug in the specimen, not a decision. Fix in the next specimen row.*
+- **Do** show the word on every card, **including "heavy"** (V-i). US-07 says its word names the weight, not a feeling. Fixed in specimen v8.
+- **Watch the word length:** "restless" just fits a card at 360 px. Mood words should stay at 8 letters or fewer, or the grid needs to fall back to the list earlier.
 - **Don't** order moods from good to bad or use a scale. **Don't** chart moods over time (X2; parked in `ideas.md`).
-- **Words:** calm · clear · restless (placeholder "uneasy" in the specimen) · tired · curious · heavy. Final wording is Phase 4 copy work.
-- **⚑ Open: unselected mood cards nearly vanish in light mode.** White cards on the white sheet are 1.07:1. The handoff's suggested fix, giving the sheet the grey paper colour, only gets them to **1.23:1**, so it changes the look without solving the problem.
-  **Recommendation:** give every unselected card a thin pen outline (`roughRect`, 1.5 px, `--ink-soft`): **6.8:1 light, 4.9:1 dark**. This is also what V-d already says ("pen-drawn outlines on tappable things"); v5a simply left the unselected cards without one. The sheet stays `--sheet`.
-  *Trade-off:* six outlined cards make the sheet a little busier than v7. The selected card still stands apart with three cues (thicker loop in full ink, ✓, bold).
+- **Words:** calm · clear · restless ("uneasy" in v7, "restless" from v8) · tired · curious · heavy. Final wording is Phase 4 copy work.
 
 ### 5.5 Theme chip
 Pill-shaped pen outline (`roughRect`, `r = h/2`) around the theme word, with a remove button (✕ doodle, 44 × 44 px, name "Remove ‹theme›").
@@ -252,10 +255,11 @@ From `project-scope.md`, research and decisions. If a design needs one of these,
 ## 9. Implementation notes for Phase 5
 - Tokens as CSS custom properties on `:root`, dark values under `prefers-color-scheme: dark` and a `[data-theme]` override.
 - Fonts from Google Fonts with `display=swap`; Patrick Hand + IBM Plex Mono 400/600 (Cyrillic subset for Mono).
-- Pen strokes: port `roughRect`, `roughLoop`, `torn` and `under` from `design/font-specimen.html` (the `<script>` at the end). Seeded RNG per element.
+- Pen strokes and icons: port `roughRect`, `roughLoop`, `torn`, `under`, `sketchIcons` and `fitPairs` from `design/font-specimen.html` (the `<script>` at the end). Seeded RNG per element.
 - The 200% switch (tilts off, grids to lists, pairs stack) should key off available width in `em` (a container query), not a fixed px breakpoint, so it also catches 320 px at 150%.
 
 ---
 
 ## Changelog
+- **v0.2 (2026-11-29):** decided V-g (pen outline on unselected mood cards), V-h (labels one line; pairs stack), V-i ("heavy" shows its word), V-j (hand-drawn icons). Open: ⚑ v8a vs v8b (4.5).
 - **v0.1 (2026-11-29):** first draft from specimen v7. Open: ⚑ stamp label wrap (5.1), ⚑ unselected mood cards (5.4). Flagged: "heavy" needs its word (5.4).
