@@ -166,6 +166,18 @@ figcaption{font-size:13px;color:var(--muted)}
 .v4 .doneline{background:var(--a-card2);padding:.35em .35em .35em .8em;border-bottom:0;box-shadow:0 1px 0 var(--a-rule),0 3px 6px rgba(0,0,0,.10);transform:rotate(-.6deg)}
 .v4 .idx{background:var(--a-card2);padding:.4em .8em .6em;box-shadow:0 1px 0 var(--a-rule),0 3px 6px rgba(0,0,0,.10)}
 .scale-2 .v4 .doneline,.scale-2 .v4 .idx{transform:none}
+/* v5: v4 with paper mood cards and stamp buttons. v5a has no shadows; v5b has a flat shadow cast at 45 degrees. */
+.v5 .m2{background:var(--a-card2);border-radius:3px}
+.v5 .moods2{gap:.55em .6em}
+.v5 .m2:nth-child(odd){transform:rotate(-1.2deg)} .v5 .m2:nth-child(even){transform:rotate(1deg)} .v5 .m2:nth-child(3n){transform:rotate(.4deg)}
+.scale-2 .v5 .m2{transform:none}
+.v5 .b2{font-weight:600;text-transform:uppercase;letter-spacing:.14em;padding:.55em 1em}
+.v5 .pair2 .b2:first-child{transform:rotate(1.2deg)} .v5 .pair2 .b2:last-child{transform:rotate(-1.5deg)}
+.v5 .doneline .b2{font-size:.85em;padding:.45em .8em}
+.v5a .doneline,.v5a .idx{box-shadow:none}
+.v5a .sheetwrap{filter:none}
+.v5b .m2,.v5b .doneline,.v5b .idx,.v5b .suggest{box-shadow:3px 3px 0 var(--a-soft)}
+.v5b .sheetwrap{filter:drop-shadow(4px 4px 0 var(--a-rule))}
 footer{font-size:13px;color:var(--muted);max-width:90ch}
 @media (prefers-reduced-motion:no-preference){.seg label,.mood{transition:border-color .12s,background-color .12s}}
 </style>
@@ -194,6 +206,32 @@ footer{font-size:13px;color:var(--muted);max-width:90ch}
     </div>
   </fieldset>
 </form>
+
+<section aria-labelledby="v5-h" style="display:flex;flex-direction:column;gap:14px">
+  <h2 id="v5-h"><span class="ver">v5</span>v4 with paper mood cards and stamp buttons</h2>
+  <p class="lede" style="margin:0">From v3b: moods are small paper cards, and the answers are rubber stamps (filled for Save, outlined for the rest). Theme chips keep their pen outlines. The two variants differ only in shadows, applied to every paper item: the slip, the index card, the mood cards and the sheet.</p>
+  <h3 style="margin:0;font-size:16px">v5a · No shadows</h3>
+  <div class="board">
+    <figure><div class="slot" data-tpl="today5a"></div><figcaption>v5a · Today, light</figcaption></figure>
+    <figure><div class="slot" data-tpl="today5a" data-dark></div><figcaption>v5a · Today, dark</figcaption></figure>
+    <figure><div class="slot" data-tpl="ideas5a"></div><figcaption>v5a · Ideas, light</figcaption></figure>
+  </div>
+  <h3 style="margin:0;font-size:16px">v5b · Flat shadow at 45°</h3>
+  <div class="board">
+    <figure><div class="slot" data-tpl="today5b"></div><figcaption>v5b · Today, light</figcaption></figure>
+    <figure><div class="slot" data-tpl="today5b" data-dark></div><figcaption>v5b · Today, dark</figcaption></figure>
+    <figure><div class="slot" data-tpl="ideas5b"></div><figcaption>v5b · Ideas, light</figcaption></figure>
+  </div>
+  <div class="box">
+    <h3 style="margin:0;font-size:16px">Accessibility in v5</h3>
+    <ul>
+      <li><b>v5a:</b> a mood card is set apart only by a lighter fill. That is fine for the doodle and word, but the card edge is faint, most of all in dark mode.</li>
+      <li><b>v5b:</b> the 45° shadow is in the secondary ink (5.6:1 light, 6.7:1 dark), so every card has a clear edge that passes the 3:1 rule, without a second outline.</li>
+      <li><b>Stamps use capitals with wide letter spacing.</b> That's fine for one or two short words; keep stamp labels to that length.</li>
+      <li><b>The tilts switch off at 200% text,</b> and the chosen mood is still marked with a pen outline, a ✓ and bold text.</li>
+    </ul>
+  </div>
+</section>
 
 <section aria-labelledby="v4-h" style="display:flex;flex-direction:column;gap:14px">
   <h2 id="v4-h"><span class="ver">v4</span>Recommended: v2 plus two paper touches</h2>
@@ -432,6 +470,92 @@ footer{font-size:13px;color:var(--muted);max-width:90ch}
     <div class="sheetwrap"><span class="tape" aria-hidden="true"></span>
       <div class="suggest" role="group" aria-label="Suggested link"><p class="meta">Maybe the same idea?</p><p>“Night windows, small format” and “Small paintings of windows at night”</p>
         <div class="pair2"><button type="button" class="b2 inked" data-ink="stamp"><span>Not the same</span></button><button type="button" class="b2 inked" data-ink="stamp"><span>Link them</span></button></div></div></div>
+    <h4 class="pen h3">Came up more than once</h4>
+    <ul class="rows">
+      <li><span>Small paintings of windows at night</span><span class="meta">came up 3 times · last 29 Nov</span></li>
+      <li><span lang="bg">Скици от сутрешния пазар</span><span class="meta">came up 2 times · last 27 Nov</span></li>
+    </ul>
+    <h4 class="pen h3">Themes</h4>
+    <ul class="rows">
+      <li class="count"><span>drawing</span><span class="meta">5 notes</span></li>
+      <li class="count"><span lang="bg">работа</span><span class="meta">3 notes</span></li>
+      <li class="count"><span>music</span><span class="meta">2 notes</span></li>
+    </ul>
+  </div>
+</template>
+
+<template id="tpl-today5a">
+  <div class="app v2 v4 v5 v5a">
+    <p class="meta">Sun 29 Nov · Week 1, day 3</p>
+    <div class="titlerow"><h3 class="pen h1">Today</h3><svg class="doodle" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 30c0-6 .5-11 0-15"/><path d="M16 22c-3-3-6-3-8-2 2 3 5 3 8 2zM16 14c-2.5 0-4-2-3.5-4.5S16 6 16 6s3-1 3.5 2-1 6-3.5 6z"/><path d="M12.5 9.5c-2-.5-3.5 1-3 3s3 2 4.5 1.5M19.5 9.5c2-.5 3.5 1 3 3s-3 2-4.5 1.5"/></svg></div>
+    <div class="doneline" role="status"><b><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg>Pages done</b><button type="button" class="b2 inked" data-ink="stamp"><span>Undo</span></button></div>
+    <div class="sheetwrap"><span class="tape" aria-hidden="true"></span>
+      <section class="sheet2" data-ink="torn" aria-label="Quick note">
+        <h4 class="pen h2">How did the pages feel?</h4>
+        <div class="moods2" role="group" aria-label="Mood"><button type="button" class="m2 inked" data-ink="card" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c4-4 8 4 12 0s8-4 12 0M4 20c4-4 8 4 12 0s8-4 12 0"/></svg><span>calm</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="true"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.8 2.8M22.2 22.2 25 25M25 7l-2.8 2.8M9.8 22.2 7 25"/></svg><span>clear</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l4-6 4 9 4-11 4 10 4-7 5 6"/></svg><span>uneasy</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5a11 11 0 1 0 7 17A9 9 0 0 1 20 5z"/></svg><span>tired</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17c1-1 0-3-2-3s-4 2-3.5 4.5S15 23 18 22.5s6-3.5 5-8S17 8 13 9s-7 5-6 10"/></svg><span>curious</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="false" aria-label="heavy"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 23c-1.5-5 2-11 8-12.5S27 12 27.5 18 23 26 16 26.5 7 26 6 23z"/><path d="M10 22l5-5M14 23.5l7-7M19 23.5l4.5-4.5"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button></div>
+        <div><span class="lbl">Themes, up to 2</span>
+          <div class="chips"><span class="chip2 inked" data-ink="pill"><span>drawing</span><button type="button" aria-label="Remove drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 6c4 3.5 8 8 12.5 12.5M18 5.5c-4 3.5-8.5 8-12.5 13"/></svg></button></span><span class="chip2 inked" data-ink="pill"><span lang="bg">работа</span><button type="button" aria-label="Remove работа"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 6c4 3.5 8 8 12.5 12.5M18 5.5c-4 3.5-8.5 8-12.5 13"/></svg></button></span></div></div>
+        <label class="idx"><span class="lbl">One idea</span><textarea class="write" rows="2">Small paintings of windows at night</textarea></label>
+        <div class="pair2"><button type="button" class="b2 inked" data-ink="stamp"><span>Skip</span></button><button type="button" class="b2 inked" data-ink="stampfill"><span>Save</span></button></div>
+      </section>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-ideas5a">
+  <div class="app v2 v4 v5 v5a">
+    <p class="meta">Week 1, day 3</p>
+    <div class="titlerow"><h3 class="pen h1">Ideas</h3><svg class="doodle" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c-3-2-5-5-4.5-9S12 5 16.5 5 25 9 24.5 13 21 19.5 20 22"/><path d="M12.5 25.5h7.5M13.5 29h5.5"/></svg></div>
+    <div class="sheetwrap"><span class="tape" aria-hidden="true"></span>
+      <div class="suggest" role="group" aria-label="Suggested link">
+        <p class="meta">Maybe the same idea?</p>
+        <p>“Night windows, small format” and “Small paintings of windows at night”</p>
+        <div class="pair2"><button type="button" class="b2 inked" data-ink="stamp"><span>Not the same</span></button><button type="button" class="b2 inked" data-ink="stamp"><span>Link them</span></button></div>
+      </div>
+    </div>
+    <h4 class="pen h3">Came up more than once</h4>
+    <ul class="rows">
+      <li><span>Small paintings of windows at night</span><span class="meta">came up 3 times · last 29 Nov</span></li>
+      <li><span lang="bg">Скици от сутрешния пазар</span><span class="meta">came up 2 times · last 27 Nov</span></li>
+    </ul>
+    <h4 class="pen h3">Themes</h4>
+    <ul class="rows">
+      <li class="count"><span>drawing</span><span class="meta">5 notes</span></li>
+      <li class="count"><span lang="bg">работа</span><span class="meta">3 notes</span></li>
+      <li class="count"><span>music</span><span class="meta">2 notes</span></li>
+    </ul>
+  </div>
+</template>
+
+<template id="tpl-today5b">
+  <div class="app v2 v4 v5 v5b">
+    <p class="meta">Sun 29 Nov · Week 1, day 3</p>
+    <div class="titlerow"><h3 class="pen h1">Today</h3><svg class="doodle" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 30c0-6 .5-11 0-15"/><path d="M16 22c-3-3-6-3-8-2 2 3 5 3 8 2zM16 14c-2.5 0-4-2-3.5-4.5S16 6 16 6s3-1 3.5 2-1 6-3.5 6z"/><path d="M12.5 9.5c-2-.5-3.5 1-3 3s3 2 4.5 1.5M19.5 9.5c2-.5 3.5 1 3 3s-3 2-4.5 1.5"/></svg></div>
+    <div class="doneline" role="status"><b><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg>Pages done</b><button type="button" class="b2 inked" data-ink="stamp"><span>Undo</span></button></div>
+    <div class="sheetwrap"><span class="tape" aria-hidden="true"></span>
+      <section class="sheet2" data-ink="torn" aria-label="Quick note">
+        <h4 class="pen h2">How did the pages feel?</h4>
+        <div class="moods2" role="group" aria-label="Mood"><button type="button" class="m2 inked" data-ink="card" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c4-4 8 4 12 0s8-4 12 0M4 20c4-4 8 4 12 0s8-4 12 0"/></svg><span>calm</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="true"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.8 2.8M22.2 22.2 25 25M25 7l-2.8 2.8M9.8 22.2 7 25"/></svg><span>clear</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l4-6 4 9 4-11 4 10 4-7 5 6"/></svg><span>uneasy</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5a11 11 0 1 0 7 17A9 9 0 0 1 20 5z"/></svg><span>tired</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17c1-1 0-3-2-3s-4 2-3.5 4.5S15 23 18 22.5s6-3.5 5-8S17 8 13 9s-7 5-6 10"/></svg><span>curious</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="card" aria-pressed="false" aria-label="heavy"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 23c-1.5-5 2-11 8-12.5S27 12 27.5 18 23 26 16 26.5 7 26 6 23z"/><path d="M10 22l5-5M14 23.5l7-7M19 23.5l4.5-4.5"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button></div>
+        <div><span class="lbl">Themes, up to 2</span>
+          <div class="chips"><span class="chip2 inked" data-ink="pill"><span>drawing</span><button type="button" aria-label="Remove drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 6c4 3.5 8 8 12.5 12.5M18 5.5c-4 3.5-8.5 8-12.5 13"/></svg></button></span><span class="chip2 inked" data-ink="pill"><span lang="bg">работа</span><button type="button" aria-label="Remove работа"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 6c4 3.5 8 8 12.5 12.5M18 5.5c-4 3.5-8.5 8-12.5 13"/></svg></button></span></div></div>
+        <label class="idx"><span class="lbl">One idea</span><textarea class="write" rows="2">Small paintings of windows at night</textarea></label>
+        <div class="pair2"><button type="button" class="b2 inked" data-ink="stamp"><span>Skip</span></button><button type="button" class="b2 inked" data-ink="stampfill"><span>Save</span></button></div>
+      </section>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-ideas5b">
+  <div class="app v2 v4 v5 v5b">
+    <p class="meta">Week 1, day 3</p>
+    <div class="titlerow"><h3 class="pen h1">Ideas</h3><svg class="doodle" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c-3-2-5-5-4.5-9S12 5 16.5 5 25 9 24.5 13 21 19.5 20 22"/><path d="M12.5 25.5h7.5M13.5 29h5.5"/></svg></div>
+    <div class="sheetwrap"><span class="tape" aria-hidden="true"></span>
+      <div class="suggest" role="group" aria-label="Suggested link">
+        <p class="meta">Maybe the same idea?</p>
+        <p>“Night windows, small format” and “Small paintings of windows at night”</p>
+        <div class="pair2"><button type="button" class="b2 inked" data-ink="stamp"><span>Not the same</span></button><button type="button" class="b2 inked" data-ink="stamp"><span>Link them</span></button></div>
+      </div>
+    </div>
     <h4 class="pen h3">Came up more than once</h4>
     <ul class="rows">
       <li><span>Small paintings of windows at night</span><span class="meta">came up 3 times · last 29 Nov</span></li>
