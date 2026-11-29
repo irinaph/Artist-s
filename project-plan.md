@@ -116,6 +116,7 @@
 - **Visual direction V-a–V-b (2026-11-29):** (Phase 4, feeds `DESIGN.md`)
   - **V-a The one visual reference is *one year* (iOS):** its pen-written lettering, hand-drawn doodle icons, single blue-ink colour on grey paper and typewriter body text read as a notebook, which fits "pages on paper". Considered and dropped: Bear (calm but a plain notes app), Muse (only one page has the paper look). We borrow its style only, never its year-of-dots day grid (X2 gaps).
   - **V-b Bulgarian notes stay; the hand font is for English UI headings only:** the UI is English-only (X4), so the pen font never needs Cyrillic; my own text (ideas, themes, notes) always renders in the body font, which must have Cyrillic. No trade-off needed.
+  - **V-c Heading font: Patrick Hand:** still reads as pen on paper but reads as well as body text at heading size; Caveat needed ~30% more size for the same legibility, Shantell Sans read as marker, not pen. Plain I/l is acceptable because headings are words in context and all numbers stay in the typewriter font. (`design/font-specimen.html`)
 
 ### Superseded by the reconcept (kept for the case study)
 - ~~MVP focus: building good habits~~ · ~~Start with 1–3 habits~~ · ~~Flexible frequency~~ · ~~Identity input: suggestions + free text~~ · ~~Name: Grains~~. These were Atomic Habits-specific. The old brief is in `archive/01-concept-brief-atomic-habits.md`.
