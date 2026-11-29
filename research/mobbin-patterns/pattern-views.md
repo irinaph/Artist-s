@@ -62,6 +62,18 @@
 - **Borrow:** the consequence in one sentence before the action ("all the Pins in Art will move to Videos").
 - **Avoid:** a red primary button and "Art will be deleted" with no undo (X1 red valence, avoid list "red valence"). Merging my themes should feel reversible and calm, because it is: we keep originals and offer undo.
 
+## The leader's own Insights (App Store, added 2026-11-29, decision P-g)
+*Morning Pages – Daily Journal, iPhone screenshots from its App Store listing (https://apps.apple.com/us/app/morning-pages-daily-journal/id1223874080), saved 2026-11-29 in `leader-appstore/`. These are the publisher's marketing screenshots, kept for private research and the case study's critique. This is the real contrast example; Apple Journal above stays as a second one.*
+
+| Screen | File | Borrow | Avoid |
+|---|---|---|---|
+| **Insights, month view** | `leader-appstore/02-Insights.jpg` | Section headings with an icon (Mood, Emotions, Topics), so a screen reader can jump between them | A daily mood bar chart (X2 mood timeline) that also marks the days with no entry as grey ticks (it shows the gaps X2 forbids). Emotion bubbles are AI-derived from my words (avoid list: AI interpretation) and colored by emotion. A Day/Week/Month/All switch turns reflection into reporting. |
+| **Emotion detail ("Bittersweet")** | `leader-appstore/03-Bittersweet.jpg` | The occurrence row: a date plus my own sentence, opening the entry. That's our idea detail (every wording, dated) | A "98% relevance" score on a feeling (avoid list: scores). A generic definition paragraph the app writes about my feeling (AI interpretation). White text on a yellow-to-blue gradient (X1 contrast). |
+| **Profile** | `leader-appstore/05-Profile.jpg` | Nothing | A large "current writing streak" card that praises a record and says to keep going. Total words, longest streak and average writing time (X2 streaks, page-day totals; avoid list: proof of practice, praise after input). |
+| **Achievements** | `leader-appstore/07-Achievements.jpg` | Nothing | Badges for number of pages and for streaks, with locked grey ones still to earn (X2 targets, streaks anywhere). |
+
+**What this adds:** the leader's pattern view is a chart of a mood the AI assigned, next to a streak and badges. Ours is a list of ideas I named myself, linked only when I confirm, with no gaps shown. The one thing worth keeping is the occurrence row: a date and my own words.
+
 ## Takeaways for F4
 - **Lists, not dashboards.** Every borrow example is a plain list: a word, a count with its noun, and a row that opens (Letterboxd, Evernote, Ahead's lower list). Every contrast example puts a streak or a big metric first (Apple Journal, Ahead's top). Recurring ideas → all ideas → themes as three text lists is enough for v1 (C2).
 - **Counts only of my own content.** "Came up 3 times" and "5 notes" are fine; reads, words written, days journaled and percentages are not (X2, avoid list). Write the noun after the number so screen readers make sense of it (X1).

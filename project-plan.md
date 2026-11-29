@@ -105,6 +105,14 @@
   - **S-b The start date can be in the past, up to 12 weeks back:** covers "I already started on paper last Monday"; a far-back date skips the early support, which is my choice.
   - **S-c When pick up and join land on the same week, the comeback shows one card, "Carry on in week N":** a choice between identical outcomes is fake.
   - **S-d A ✓ never shows before the save is confirmed; input is kept with Retry:** a false ✓ breaks "weeks of patterns are never lost" (US-25).
+- **Pattern research P-a–P-g (2026-11-29):** (`research/mobbin-patterns/`, artifact "Habit App Patterns"; `design/flows.md` §1.2)
+  - **P-a The "that puts you in week N, day N" line updates live as I pick a date:** I see what a backdated start means before I commit; announced in a polite live region (X1).
+  - **P-b A future start date is allowed up to 2 weeks ahead:** enough to start on a chosen day; further out, the app would wait unused and the intention would fade.
+  - **P-c Onboarding screen 2 is the compact "Starts: Today ▾" form:** starting today stays one tap; the menu lists Today · I already started… · A later date…, so the past date (S-b) is still one tap away.
+  - **P-d Mood options are a 3 × 2 grid of icon + word tiles:** compact enough to leave room for themes and the idea in one sheet; each tile stays ≥ 44 px at 200% text, or the grid falls back to a list.
+  - **P-e The whole capture fits in one sheet without scrolling at phone width (keyboard closed):** Today stays visible above it (F-c); while typing, Save and Skip stay pinned above the keyboard.
+  - **P-f A recurring idea says "came up N times", not a list of dates:** short at phone width; the dates are one tap away in idea detail.
+  - **P-g The pattern-view contrast example is the leader's own Insights, from its App Store screenshots:** the contrast only lands in the case study if it's the actual market leader, not a stand-in.
 
 ### Superseded by the reconcept (kept for the case study)
 - ~~MVP focus: building good habits~~ · ~~Start with 1–3 habits~~ · ~~Flexible frequency~~ · ~~Identity input: suggestions + free text~~ · ~~Name: Grains~~. These were Atomic Habits-specific. The old brief is in `archive/01-concept-brief-atomic-habits.md`.

@@ -142,7 +142,7 @@ flowchart LR
 ### F1. Start the course · US-01, US-02, US-03
 **Trigger:** first open (no start date).
 1. **Screen 1:** one or two lines on what the app is (the pages stay on paper; the app keeps only short notes), one line that starting again is normal (C1). Primary: **Continue**.
-2. **Screen 2:** start date: **Today** (default) or **Pick a date**. Primary: **Start**.
+2. **Screen 2:** start date as one compact line, **Starts: Today ▾** (P-c). The menu: **Today** (default) · **I already started…** (up to 12 weeks back, S-b) · **A later date…** (up to 2 weeks ahead, P-b). While a date is picked, one line updates live: "That puts you in week N, day N" or "Week 1 begins {date}" (polite live region, P-a). Primary: **Start**.
 3. → **Today.** Before the start date: Today says when week 1 begins; everything works (T6).
 4. **Once, as a dismissible line on Today** (not a third onboarding screen): "Add to home screen" (iOS / Android steps in a sheet) and "Print the notebook card". Both stay in Settings.
 
@@ -153,10 +153,11 @@ flowchart LR
 **Trigger:** I open the app after writing.
 1. **Today → Pages done** (one tap). Live-region confirmation; the button becomes "Pages done ✓" with a quiet **Undo** and a quiet **They were shorter** toggle (US-04).
 2. **Capture sheet** opens over Today (dismissible, Skip as visible as Save):
-   - **How did the pages feel?** Icon + word options, including the wordless "heavy" (C3, R1).
+   - **How did the pages feel?** Icon + word options in a 3 × 2 grid, including the wordless "heavy" (C3, R1, P-d). Selected = check mark + border change, not color alone.
    - **Themes:** 1–2 free-text chips; suggestions are my own past themes, in either language (combobox, X1).
    - **An idea:** one free-text field; no autocomplete (S1). Saved as "after pages".
-   - **Save** or **Skip**. A capture with only a mood is valid.
+   - **Save** or **Skip**, an equal pair pinned at the bottom (above the keyboard while typing). A capture with only a mood is valid.
+   - The whole sheet fits at phone width without scrolling, keyboard closed (P-e).
 3. **If "heavy" was picked**, after Save the sheet shows **one line** (weeks 1–4: "an early dip is normal" variant; week 5+: without "early") and an optional **What's clearer now?** field. Skip is one tap. An answer is saved as a **note**, with a quiet **Make it an idea** (→ idea marked "after a heavy page") (US-07, S7).
 4. → Today, finished.
 
@@ -244,6 +245,18 @@ flowchart LR
 | **F-b** | Where artist dates live | **Week tab, not Today** | One more tap to plan a date, but Today stays calm with one slot (US-08) |
 | **F-c** | Capture as | **a sheet over Today** | A full screen gives more room, but a sheet keeps "Skip" obvious and Today visible underneath, so it never feels like a form |
 | **F-d** | Home-screen and card prompts | **one dismissible line on Today after onboarding, not a 3rd onboarding screen** | Easier to miss, but onboarding stays at 2 screens (US-01) |
+
+### 1.2 From the pattern research (2026-11-29)
+*Decided after the Mobbin research (`research/mobbin-patterns/`, artifact "Habit App Patterns"). Logged in `project-plan.md` → Decisions.*
+| # | Decision | Applies to |
+|---|---|---|
+| **P-a** | The "week N, day N" line updates live as a date is picked | F1 screen 2 |
+| **P-b** | A future start date: up to 2 weeks ahead | F1, §2.11 |
+| **P-c** | Screen 2 is the compact "Starts: Today ▾" form | F1 |
+| **P-d** | Mood options: a 3 × 2 grid of icon + word tiles (≥ 44 px at 200% text, else a list) | F2, §2.2 |
+| **P-e** | The capture fits in one sheet without scrolling (keyboard closed) | F2, F-c |
+| **P-f** | A recurring idea says "came up N times" | F4 |
+| **P-g** | The leader's own Insights (App Store screenshots) is the contrast example | case study |
 
 ## 2. States per screen
 *Status: **decided 2026-11-28** (S-a–S-d approved as recommended). Every state a screen can be in, so Phase 4 designs each one and Phase 5 tests each one. Course states are from §0.6; data states are about how much I've saved.*
@@ -380,7 +393,7 @@ flowchart LR
 | Screen | States |
 |---|---|
 | **Onboarding 1** | first visit · returning after "delete all my data" (same screen; no "welcome back") |
-| **Onboarding 2** | Today selected · a past date (allowed, up to 12 weeks back: lands in that week) · a future date (before-start state) |
+| **Onboarding 2** | Today selected · a past date (allowed, up to 12 weeks back: lands in that week) · a future date (up to 2 weeks ahead: before-start state) · the live "week N, day N" / "Week 1 begins" line for each · a date outside the limits can't be picked (the picker's range says why in text) |
 | **Settings** | AI links off / on (with the line on what's sent) · help resources off / on · start date: change sheet with the week-label note |
 | **Download my notes** | ready · empty data (file still made, with headers) · failed (Retry) |
 | **Delete all my data** | confirm with Download first → second confirm → deleting → onboarding 1 · failed (nothing deleted, Retry) |
