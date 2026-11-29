@@ -156,12 +156,16 @@ figcaption{font-size:13px;color:var(--muted)}
 .v3b .tag button{font:inherit;color:var(--a-ink);background:none;border:0;min-width:44px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .v3b .tag button svg{width:.9em;height:.9em}
 .v3b .tag button:focus-visible{outline:2px dashed var(--a-ink);outline-offset:-4px}
-.v3b .idx{background:var(--a-card2);padding:.4em .8em .6em;box-shadow:0 1px 0 var(--a-rule),0 3px 6px rgba(0,0,0,.10);transform:rotate(-.5deg)}
+.v3b .idx{background:var(--a-card2);padding:.4em .8em .6em;box-shadow:0 1px 0 var(--a-rule),0 3px 6px rgba(0,0,0,.10)}
 .v3b .b2{font-weight:600;text-transform:uppercase;letter-spacing:.14em;padding:.55em 1em}
 .v3b .pair2 .b2:first-child{transform:rotate(1.2deg)} .v3b .pair2 .b2:last-child{transform:rotate(-1.5deg)}
 .v3b .doneline{background:var(--a-card2);padding:.35em .35em .35em .8em;border-bottom:0;box-shadow:0 1px 0 var(--a-rule),0 3px 6px rgba(0,0,0,.10);transform:rotate(-.6deg)}
 .v3b .doneline .b2{font-size:.85em;padding:.45em .8em}
 .v3b .suggest{background:var(--a-card2)}
+/* v4: v2 plus two paper touches from v3b (the Pages done slip and the index card) */
+.v4 .doneline{background:var(--a-card2);padding:.35em .35em .35em .8em;border-bottom:0;box-shadow:0 1px 0 var(--a-rule),0 3px 6px rgba(0,0,0,.10);transform:rotate(-.6deg)}
+.v4 .idx{background:var(--a-card2);padding:.4em .8em .6em;box-shadow:0 1px 0 var(--a-rule),0 3px 6px rgba(0,0,0,.10)}
+.scale-2 .v4 .doneline,.scale-2 .v4 .idx{transform:none}
 footer{font-size:13px;color:var(--muted);max-width:90ch}
 @media (prefers-reduced-motion:no-preference){.seg label,.mood{transition:border-color .12s,background-color .12s}}
 </style>
@@ -190,6 +194,16 @@ footer{font-size:13px;color:var(--muted);max-width:90ch}
     </div>
   </fieldset>
 </form>
+
+<section aria-labelledby="v4-h" style="display:flex;flex-direction:column;gap:14px">
+  <h2 id="v4-h"><span class="ver">v4</span>Recommended: v2 plus two paper touches</h2>
+  <p class="lede" style="margin:0">Everything from v2 (pen outlines on tappable things, circled mood, taped torn sheet), plus two things from v3b: "Pages done" sits on a paper slip, and the idea is written on an index card. Both are things you read or write on, so paper suits them. Buttons, moods and themes keep their ink outlines, so they still look tappable in both themes. Ideas is the same as v2.</p>
+  <div class="board">
+    <figure><div class="slot" data-tpl="today4"></div><figcaption>v4 · Today, light</figcaption></figure>
+    <figure><div class="slot" data-tpl="today4" data-dark></div><figcaption>v4 · Today, dark</figcaption></figure>
+    <figure><div class="slot" data-tpl="ideas2"></div><figcaption>v4 · Ideas, light (same as v2)</figcaption></figure>
+  </div>
+</section>
 
 <section aria-labelledby="v3-h" style="display:flex;flex-direction:column;gap:14px">
   <h2 id="v3-h"><span class="ver">v3</span>Two more directions, to compare with v2</h2>
@@ -429,6 +443,24 @@ footer{font-size:13px;color:var(--muted);max-width:90ch}
       <li class="count"><span lang="bg">работа</span><span class="meta">3 notes</span></li>
       <li class="count"><span>music</span><span class="meta">2 notes</span></li>
     </ul>
+  </div>
+</template>
+
+<template id="tpl-today4">
+  <div class="app v2 v4">
+    <p class="meta">Sun 29 Nov · Week 1, day 3</p>
+    <div class="titlerow"><h3 class="pen h1">Today</h3><svg class="doodle" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 30c0-6 .5-11 0-15"/><path d="M16 22c-3-3-6-3-8-2 2 3 5 3 8 2zM16 14c-2.5 0-4-2-3.5-4.5S16 6 16 6s3-1 3.5 2-1 6-3.5 6z"/><path d="M12.5 9.5c-2-.5-3.5 1-3 3s3 2 4.5 1.5M19.5 9.5c2-.5 3.5 1 3 3s-3 2-4.5 1.5"/></svg></div>
+    <div class="doneline" role="status"><b><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg>Pages done</b><button type="button" class="b2 inked" data-ink="outline"><span>Undo</span></button></div>
+    <div class="sheetwrap"><span class="tape" aria-hidden="true"></span>
+      <section class="sheet2" data-ink="torn" aria-label="Quick note">
+        <h4 class="pen h2">How did the pages feel?</h4>
+        <div class="moods2" role="group" aria-label="Mood"><button type="button" class="m2 inked" data-ink="circle" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c4-4 8 4 12 0s8-4 12 0M4 20c4-4 8 4 12 0s8-4 12 0"/></svg><span>calm</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="circle" aria-pressed="true"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="5.5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.8 2.8M22.2 22.2 25 25M25 7l-2.8 2.8M9.8 22.2 7 25"/></svg><span>clear</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="circle" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l4-6 4 9 4-11 4 10 4-7 5 6"/></svg><span>uneasy</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="circle" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5a11 11 0 1 0 7 17A9 9 0 0 1 20 5z"/></svg><span>tired</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="circle" aria-pressed="false"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17c1-1 0-3-2-3s-4 2-3.5 4.5S15 23 18 22.5s6-3.5 5-8S17 8 13 9s-7 5-6 10"/></svg><span>curious</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button><button type="button" class="m2 inked" data-ink="circle" aria-pressed="false" aria-label="heavy"><svg class="d" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 23c-1.5-5 2-11 8-12.5S27 12 27.5 18 23 26 16 26.5 7 26 6 23z"/><path d="M10 22l5-5M14 23.5l7-7M19 23.5l4.5-4.5"/></svg><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c2 1.5 3.5 3.5 4.5 5.5C11 12 15 7.5 20.5 4"/></svg></button></div>
+        <div><span class="lbl">Themes, up to 2</span>
+          <div class="chips"><span class="chip2 inked" data-ink="pill"><span>drawing</span><button type="button" aria-label="Remove drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 6c4 3.5 8 8 12.5 12.5M18 5.5c-4 3.5-8.5 8-12.5 13"/></svg></button></span><span class="chip2 inked" data-ink="pill"><span lang="bg">работа</span><button type="button" aria-label="Remove работа"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 6c4 3.5 8 8 12.5 12.5M18 5.5c-4 3.5-8.5 8-12.5 13"/></svg></button></span></div></div>
+        <label class="idx"><span class="lbl">One idea</span><textarea class="write" rows="2">Small paintings of windows at night</textarea></label>
+        <div class="pair2"><button type="button" class="b2 inked" data-ink="outline"><span>Skip</span></button><button type="button" class="b2 inked" data-ink="fill"><span>Save</span></button></div>
+      </section>
+    </div>
   </div>
 </template>
 
