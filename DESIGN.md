@@ -3,7 +3,7 @@
 
 The visual system for v1. It translates decisions V-a–V-f, P-a–P-g and the avoid list (`project-scope.md`) into tokens, components and rules. Every rule has a reason; the decision code points to `project-plan.md` → Decisions.
 
-> **Status:** draft. No open items. Still to do: draw calm and heavy to match the icon library (4.5).
+> **Status:** draft. No open items. Pinned: choose library icons for calm and heavy (4.5).
 
 ---
 
@@ -137,7 +137,7 @@ Ported from the specimen; each takes a seed so a stroke looks the same on every 
   - open lines end with a small overshoot; circles and closed shapes run a little past their start
   - the stroke thickens and thins along its length, like pen pressure
 - **Decided: v9, the *Doodle Icons* library** (Khushmeen Sidhu, about 470 icons, drawn by hand; V-j). Mapping: Today Pencil3 · Ideas Bulb · clear Sun · tired Night · restless Wind · curious Question · ✓ Tick · ✕ Cross. The icons are filled outline shapes in `currentColor`.
-  - **Gaps:** the set has nothing for calm or heavy. In v9 they are our v8a drawings, which look heavier than the library icons. Next step: draw both to match the library's line.
+  - **Gaps:** the set has nothing for calm or heavy. In v9 they are our v8a drawings, which look heavier than the library icons. 📌 Pinned: I choose more suitable icons for both from the library in the next session (`checklist.md`).
   - **Licence:** listed as CC0 on CTAN; confirm on the designer's Gumroad page before the build. Credit the designer anyway.
   - **Don't use** the set's emoji faces (they read the feeling for you) or RainHeavy (a sad rain cloud).
   - Any new icon comes from this set, or is drawn to match it.

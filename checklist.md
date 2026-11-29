@@ -60,7 +60,8 @@ personal use + portfolio case study · a companion for the 12-week course · mob
 
 ## Phase 4 — UI design (session: *Design*, continued)
 - [x] **Visual direction:** pick ONE reference app to borrow the style from (don't mix 10) (decided 2026-11-29: *one year*; font, UI elements and buttons V-a–V-f in `project-plan.md`; specimen board v1–v7 → `design/font-specimen.html`, https://claude.ai/artifact/BXUdRzAVZFagdy1TGPj117)
-- [ ] Create `DESIGN.md`: colors, type, spacing, components, plus **do / don't rules** for each
+- [ ] Create `DESIGN.md`: colors, type, spacing, components, plus **do / don't rules** for each (v0.4 drafted 2026-11-29, decisions V-g–V-k)
+- [ ] 📌 **Pinned for the next session:** I pick icons for **calm** and **heavy** from the Doodle Icons library myself (they're our own drawings in specimen v10). Browse the set with the contact-sheet method, then add a specimen row.
 - [ ] Design key screens on the canvas inside Claude Code
 - [ ] **Versioning rule:** each round of feedback = a new row of versions, never overwrite
 - [ ] Explore copy variations (pages-done message, comeback copy, weekly check-in prompts in our own words)
