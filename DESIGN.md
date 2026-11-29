@@ -1,9 +1,9 @@
 # DESIGN.md: Artist's Sketchbook
-**Phase 4 · v0.2 draft · 2026-11-29 · source: specimen v8 (`design/font-specimen.html`, top row), built on v7**
+**Phase 4 · v0.4 draft · 2026-11-29 · source: specimen v10 (`design/font-specimen.html`, top row)**
 
 The visual system for v1. It translates decisions V-a–V-f, P-a–P-g and the avoid list (`project-scope.md`) into tokens, components and rules. Every rule has a reason; the decision code points to `project-plan.md` → Decisions.
 
-> **Status:** draft. One item is marked **⚑ Open**: the icon treatment (v8a, v8b or v9, see 4.5). Nothing marked ⚑ is a decision until approved.
+> **Status:** draft. No open items. Still to do: draw calm and heavy to match the icon library (4.5).
 
 ---
 
@@ -63,6 +63,7 @@ Base = body size. Sizes are in `em` so they follow the browser text size.
 | `strong` | Mono | 1em | 600 | 1.5 | "Pages done", the selected mood |
 | `meta` | Mono | .86em | 400, `--ink-soft` | 1.5 | Date line, "Week N, day N", counts, field labels |
 | `stamp` | Mono | 1em | 600, CAPS, `letter-spacing: .14em` | 1.2 | Primary-action label only |
+| `mood` | Mono | .86em | 400; 600 when selected | 1.3 | The word on a mood card (V-k) |
 
 **Base size:** the specimen uses 14 px. **Text fields must be at least 16 px** (iOS Safari zooms the page on focus below that). Build note: set the base to 16 px, or keep 14 px and set fields to 16 px; check both on the phone in Phase 5.
 
@@ -135,9 +136,12 @@ Ported from the specimen; each takes a seed so a stroke looks the same on every 
   - each line is resampled and bent with a slow wobble, scaled to its length so short marks (ticks, hatching) stay readable
   - open lines end with a small overshoot; circles and closed shapes run a little past their start
   - the stroke thickens and thins along its length, like pen pressure
-- **⚑ Open: v8a, v8b or v9.** **v9** uses the *Doodle Icons* library (Khushmeen Sidhu, about 470 icons, drawn by hand). It has nothing for calm or heavy, so those two would stay ours. Its licence is listed as CC0 on CTAN but not yet confirmed at the source.
-- v8a vs v8b: **v8a** is one wobbly stroke. **v8b** adds a lighter second pass, like a pen that went back over the line.
-  **Recommendation: v8a.** At 1.8em the second pass in v8b mostly reads as a blur, and it doubles the number of strokes on a screen that already has pen outlines on every card. v8b's texture would earn its place on large doodles (empty states, course complete), if we ever have them.
+- **Decided: v9, the *Doodle Icons* library** (Khushmeen Sidhu, about 470 icons, drawn by hand; V-j). Mapping: Today Pencil3 · Ideas Bulb · clear Sun · tired Night · restless Wind · curious Question · ✓ Tick · ✕ Cross. The icons are filled outline shapes in `currentColor`.
+  - **Gaps:** the set has nothing for calm or heavy. In v9 they are our v8a drawings, which look heavier than the library icons. Next step: draw both to match the library's line.
+  - **Licence:** listed as CC0 on CTAN; confirm on the designer's Gumroad page before the build. Credit the designer anyway.
+  - **Don't use** the set's emoji faces (they read the feeling for you) or RainHeavy (a sad rain cloud).
+  - Any new icon comes from this set, or is drawn to match it.
+- The `sketchIcons` script (v8a/v8b) is kept only for the two gap icons until they are redrawn.
 - Same seed, same drawing: an icon never changes shape between renders.
 - One doodle next to each screen title (`aria-hidden`). Mood doodles sit above their word.
 - **Every icon has a visible word next to it** (pattern research: icon + word, never icon alone). Decorative doodles are `aria-hidden`.
@@ -262,6 +266,7 @@ From `project-scope.md`, research and decisions. If a design needs one of these,
 ---
 
 ## Changelog
+- **v0.4 (2026-11-29):** decided V-j = v9 (Doodle Icons) and V-k (mood words at .86em, specimen v10).
 - **v0.3 (2026-11-29):** specimen v9 adds the Doodle Icons library as a third icon option (4.5).
 - **v0.2 (2026-11-29):** decided V-g (pen outline on unselected mood cards), V-h (labels one line; pairs stack), V-i ("heavy" shows its word), V-j (hand-drawn icons). Open: ⚑ v8a vs v8b (4.5).
 - **v0.1 (2026-11-29):** first draft from specimen v7. Open: ⚑ stamp label wrap (5.1), ⚑ unselected mood cards (5.4). Flagged: "heavy" needs its word (5.4).
