@@ -113,6 +113,9 @@
   - **P-e The whole capture fits in one sheet without scrolling at phone width (keyboard closed):** Today stays visible above it (F-c); while typing, Save and Skip stay pinned above the keyboard.
   - **P-f A recurring idea says "came up N times", not a list of dates:** short at phone width; the dates are one tap away in idea detail.
   - **P-g The pattern-view contrast example is the leader's own Insights, from its App Store screenshots:** the contrast only lands in the case study if it's the actual market leader, not a stand-in.
+- **Visual direction V-a–V-b (2026-11-29):** (Phase 4, feeds `DESIGN.md`)
+  - **V-a The one visual reference is *one year* (iOS):** its pen-written lettering, hand-drawn doodle icons, single blue-ink colour on grey paper and typewriter body text read as a notebook, which fits "pages on paper". Considered and dropped: Bear (calm but a plain notes app), Muse (only one page has the paper look). We borrow its style only, never its year-of-dots day grid (X2 gaps).
+  - **V-b Bulgarian notes stay; the hand font is for English UI headings only:** the UI is English-only (X4), so the pen font never needs Cyrillic; my own text (ideas, themes, notes) always renders in the body font, which must have Cyrillic. No trade-off needed.
 
 ### Superseded by the reconcept (kept for the case study)
 - ~~MVP focus: building good habits~~ · ~~Start with 1–3 habits~~ · ~~Flexible frequency~~ · ~~Identity input: suggestions + free text~~ · ~~Name: Grains~~. These were Atomic Habits-specific. The old brief is in `archive/01-concept-brief-atomic-habits.md`.
