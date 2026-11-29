@@ -1,5 +1,5 @@
 # UX flows: Artist's Sketchbook v1
-**Phase 3: UX flows · started 2026-11-28 · v0.3 (time model and core flows decided; states per screen drafted)**
+**Phase 3: UX flows · started 2026-11-28 · v1.0 (time model, core flows and states per screen decided)**
 **Built from:** `project-scope.md` v1, `research/user-stories.md` v1.2, `project-plan.md` → Decisions (to 2026-11-28).
 
 ---
@@ -246,7 +246,7 @@ flowchart LR
 | **F-d** | Home-screen and card prompts | **one dismissible line on Today after onboarding, not a 3rd onboarding screen** | Easier to miss, but onboarding stays at 2 screens (US-01) |
 
 ## 2. States per screen
-*Status: **draft v0.3, 2026-11-28**. Every state a screen can be in, so Phase 4 designs each one and Phase 5 tests each one. Course states are from §0.6; data states are about how much I've saved.*
+*Status: **decided 2026-11-28** (S-a–S-d approved as recommended). Every state a screen can be in, so Phase 4 designs each one and Phase 5 tests each one. Course states are from §0.6; data states are about how much I've saved.*
 
 ### 2.0 The states that apply everywhere
 | Kind | States |
@@ -277,7 +277,7 @@ flowchart LR
 | **After the course, none picked** | same | — | empty | |
 | **Save failed** | the tap shows "not saved yet" + Retry | — | — | Never shows ✓ before the save is confirmed |
 
-*Note:* S11 says Today shows no note or idea text. The carried-forward idea (US-24) is an idea on Today. **Recommend:** show it as "Your idea to keep going with" with the text **behind one tap** (open it), so the first screen stays safe for anyone holding the phone. → decision **S-a**.
+*Note:* S11 says Today shows no note or idea text. The carried-forward idea (US-24) is an idea on Today. **Recommend:** show it as "Your idea to keep going with" with the text **behind one tap** (open it), so the first screen stays safe for anyone holding the phone. → decided **S-a**.
 
 ### 2.2 Capture sheet (F2)
 | State | What shows |
@@ -385,7 +385,7 @@ flowchart LR
 | **Download my notes** | ready · empty data (file still made, with headers) · failed (Retry) |
 | **Delete all my data** | confirm with Download first → second confirm → deleting → onboarding 1 · failed (nothing deleted, Retry) |
 
-### 2.12 Decisions this needs (my recommendation first)
+### 2.12 Decisions (all approved as recommended, 2026-11-28)
 | # | Question | Recommend | Trade-off |
 |---|---|---|---|
 | **S-a** | The carried-forward idea on Today vs S11 (no idea text on Today) | **Show a label, text one tap away** | One more tap to see my own idea, but the first screen stays safe to hand over |

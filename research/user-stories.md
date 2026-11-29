@@ -1,5 +1,5 @@
 # User stories: Artist's Sketchbook v1
-**Phase 2: Discovery, step "Scope the MVP" · 2026-11-27 · v1.3 (fresh-eyes S1–S12 folded in; time model T1–T6 2026-11-28, see `design/flows.md` §0)**
+**Phase 2: Discovery, step "Scope the MVP" · 2026-11-27 · v1.3 (fresh-eyes S1–S12 folded in; time model T1–T6 and states S-a–S-d 2026-11-28, see `design/flows.md`)**
 **Built from:** `01-concept-brief.md` (MVP scope), `research/persona.md` v4, `research/journey.md` v2 and every decision in `project-plan.md` up to 2026-11-27.
 
 ## How to read this
@@ -23,7 +23,7 @@
 ## E1. Starting the course
 **US-01 Start the course** · Must
 As a returning creative, I want to start by picking a start date so that week 1 begins when I'm ready, not on a fixed weekday.
-- [ ] A start date can be today or a chosen date; week 1 begins on it.
+- [ ] A start date can be today, a future date, or a past date up to 12 weeks back (S-b); week 1 begins on it.
 - [ ] Onboarding is at most 2 screens and can be finished in under a minute.
 - [ ] The first screen says, in one or two lines, that the pages stay on paper and the app only keeps my short notes.
 - [ ] One line on the first screen welcomes a return (starting again is normal; the course begins from the date I pick). No question, no branching (C1).
@@ -121,6 +121,7 @@ As a returning creative, I want to choose how to continue after a week away so t
 - [ ] After **14 days with no activity** (anything saved counts; opening the app alone doesn't, T3), a **dismissible card on Today** (not a blocking screen) offers two choices: **pick up where I left off** or **join the current week**, as two equal cards (layout reference: Runna, C4). Neither is styled as the "right" one; no "missed" wording.
 - [ ] Shown once per gap; dismissing it keeps the current week.
 - [ ] Join the current week (or dismiss) keeps the anchor; **pick up where I left off restarts the week I was in from its day 1** (T1), moving day 7 and week 12 by the same amount; past notes keep their week labels (`design/flows.md` §0.1).
+- [ ] If both choices would land on the same week, one card shows instead: "Carry on in week N" (S-c).
 - [ ] **Start again from week 1** is available as a secondary option (e.g. a text link), never a primary button or default.
 - [ ] One sentence of inspiration, our own words.
 - [ ] The word "pause" isn't used in a way that reads as "wait until you're ready" (R7).
@@ -237,7 +238,7 @@ As a returning creative, I want a closing moment after week 12 that looks back a
 - [ ] Shown once from day 84 (day 7 of week 12), in place of the week-12 check-in (T5); reopenable.
 - [ ] Leads with recurring ideas and what my dates produced (idea → date → what came out), not stats (uses US-15).
 - [ ] Then one optional question: which idea do I want to keep going with? Picking one (or none) is one tap.
-- [ ] After the course, the chosen idea is the first thing I see; "Pages done", capture and the pattern view keep working. Nothing locks or disappears.
+- [ ] After the course, the chosen idea is the first thing I see, as a label on Today with its text one tap away (S-a, keeps S11); "Pages done", capture and the pattern view keep working. Nothing locks or disappears.
 - [ ] The formal ending is for week 12 only; stopping early is covered by the "so far" recap (US-15), with no "the end" screen.
 - [ ] No confetti-style celebration unless I decide otherwise in Phase 4.
 - [ ] Built around week 8 of my real use, with real data (S9).
@@ -247,6 +248,7 @@ As a returning creative, I want a closing moment after week 12 that looks back a
 **US-25 Saved between visits** · Must
 As a returning creative, I want my logs and notes to persist so that weeks of patterns are never lost.
 - [ ] Data survives closing the app, reloading and coming back weeks later.
+- [ ] Nothing shows as saved (✓) before the save is confirmed; a failed save keeps my input and offers Retry (S-d).
 - [ ] One "Download my notes" control in settings saves a plain text/CSV file: dates, moods, themes, ideas, artist dates and their notes.
 - [ ] Export only; no import in v1 (parked for v1.1).
 - [ ] Data lives in the artifact's saved data; the Phase 5 spike checks that the home-screen icon and the notebook QR open the same data, logged in.

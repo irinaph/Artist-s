@@ -100,6 +100,11 @@
   - **F-b Artist dates live in the Week tab, not Today:** one more tap to plan, but Today keeps its single slot (US-08).
   - **F-c The capture is a sheet over Today:** Skip stays obvious and Today stays visible underneath, so it never feels like a form.
   - **F-d Home-screen and notebook-card prompts are one dismissible line on Today after onboarding:** onboarding stays at 2 screens (US-01).
+- **States per screen S-a–S-d (2026-11-28):** (`design/flows.md` §2)
+  - **S-a The carried-forward idea shows on Today as a label, its text one tap away:** keeps S11 (no idea text on the first screen) while still making it the first thing I see.
+  - **S-b The start date can be in the past, up to 12 weeks back:** covers "I already started on paper last Monday"; a far-back date skips the early support, which is my choice.
+  - **S-c When pick up and join land on the same week, the comeback shows one card, "Carry on in week N":** a choice between identical outcomes is fake.
+  - **S-d A ✓ never shows before the save is confirmed; input is kept with Retry:** a false ✓ breaks "weeks of patterns are never lost" (US-25).
 
 ### Superseded by the reconcept (kept for the case study)
 - ~~MVP focus: building good habits~~ · ~~Start with 1–3 habits~~ · ~~Flexible frequency~~ · ~~Identity input: suggestions + free text~~ · ~~Name: Grains~~. These were Atomic Habits-specific. The old brief is in `archive/01-concept-brief-atomic-habits.md`.

@@ -55,7 +55,7 @@ personal use + portfolio case study · a companion for the 12-week course · mob
   - [ ] one-tap daily check-in + capture (mood check-ins, e.g. 5 Minute Journal)
   - [ ] mood / reflection tracking + pattern and insight views (accessible, not color-only; the Morning Pages leader's Insights as a contrast example)
   → artifact "Habit App Patterns"
-- [ ] List every state per screen: before start, first day, missed a day, missed a week (pause/continue choice), check-in skipped, week complete, course complete → `design/flows.md` §2 (draft 2026-11-28; S-a–S-d waiting for my decision)
+- [x] List every state per screen: before start, first day, missed a day, missed a week (pause/continue choice), check-in skipped, week complete, course complete → `design/flows.md` §2 (decided 2026-11-28: S-a–S-d)
 
 ## Phase 4 — UI design (session: *Design*, continued)
 - [ ] **Visual direction:** pick ONE reference app to borrow the style from (don't mix 10)
